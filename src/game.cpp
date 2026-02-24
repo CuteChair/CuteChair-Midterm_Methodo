@@ -4,6 +4,10 @@
 #include "component.h"
 
 #include <numeric>
+#include "SDL3_image/SDL_image.h"
+
+
+int entityCount = 0;
 
 GameApp::GameApp ()
 {
@@ -31,14 +35,20 @@ GameApp::GameApp ()
 	SDL_GetCurrentTime (&time);
 	SDL_srand (time);
 
-	bag = new BagEntity (this);
-	entities.push_back (bag);
+	leftRune = new LeftRuneEntity (this);
+	midRune = new MidRuneEntity(this);
+	rightRune = new RightRuneEntity (this);
+	entities.push_back (leftRune);
+	entities.push_back (midRune);
+	entities.push_back (rightRune);
 
-	const Sint32 token_random_count = 9 + SDL_rand (11);
-	for (Sint32 i = 0; i < token_random_count; i++)
-		{
-			entities.push_back (new TokenEntity (this));
-		}
+	Runes = IMG_LoadTexture (renderer, "res/runes.png");
+	if (Runes == nullptr)
+	{
+	SDL_LogWarn (1, "SDL failed to load images! %s", SDL_GetError ());
+	}
+	SDL_SetTextureScaleMode (Runes, SDL_SCALEMODE_NEAREST);
+
 }
 
 GameApp::~GameApp ()
@@ -80,49 +90,49 @@ Drawable::Draw (GameApp *app)
 	SDL_RenderFillRect (app->renderer, &dst);
 }
 
-TokenEntity::TokenEntity (const GameApp *app)
+LeftRuneEntity::LeftRuneEntity (const GameApp *app)
 {
+
 	SDL_Point window_size = { 0 };
 	SDL_GetWindowSize (app->window, &window_size.x, &window_size.y);
 
-	const auto pos = (SDL_FPoint){ static_cast<float> (SDL_rand (window_size.x)),
-								   static_cast<float> (SDL_rand (window_size.y / 2)) };
-	constexpr auto size = (SDL_FPoint){ 40.f, 40.f };
-	auto color = (SDL_Color){ 255u, 255u, 0u, 255u };
+	float yDiff = (window_size.y / 2.f);
+
+	const auto pos = (SDL_FPoint){ static_cast<float> ((window_size.x) / 2.f) / 2.f - 60.f,
+								   static_cast<float> (window_size.y)- yDiff };
+	constexpr auto size = (SDL_FPoint){ 128.f, 128.f };
+	constexpr auto color = (SDL_Color){ 255u, 125u, 0u, 255u };
 
 	components.push_back (new TransformComponent (pos, size));
-	components.push_back (new MouseInteractComponent ());
-	switch (SDL_rand (20))
-		{
-		case 12:
-		case 13:
-		case 14:
-		case 15:
-		case 16:
-			components.push_back (new PointComponent (SUPER));
-			color = (SDL_Color){ 155u, 255u, 65u, 255u };
-			break;
-		case 17:
-		case 18:
-		case 19:
-			components.push_back (new PointComponent (OMEGA));
-			color = (SDL_Color){ 0u, 123u, 255u, 255u };
-			break;
-		default:
-			components.push_back (new PointComponent ());
-			break;
-		}
 	components.push_back (new ColorComponent (color));
+	components.push_back (new PointAccumulatorComponent ());
 }
 
-BagEntity::BagEntity (const GameApp *app)
+MidRuneEntity::MidRuneEntity(const GameApp* app)
+{
+	SDL_Point window_size = { 0 };
+	SDL_GetWindowSize (app->window, &window_size.x, &window_size.y);
+	float yDiff = (window_size.y / 2.f);
+	const auto pos = (SDL_FPoint){ static_cast<float> (window_size.x) / 2.f - 60.f,
+								   static_cast<float> (window_size.y) - yDiff };
+	constexpr auto size = (SDL_FPoint){ 128.f, 128.f };
+	constexpr auto color = (SDL_Color){ 255u, 125u, 0u, 255u };
+
+	components.push_back (new TransformComponent (pos, size));
+	components.push_back (new ColorComponent (color));
+	components.push_back (new PointAccumulatorComponent ());
+}
+
+RightRuneEntity::RightRuneEntity(const GameApp* app)
 {
 	SDL_Point window_size = { 0 };
 	SDL_GetWindowSize (app->window, &window_size.x, &window_size.y);
 
-	const auto pos = (SDL_FPoint){ static_cast<float> (window_size.x) / 2.f - 60.f,
-								   static_cast<float> (window_size.y) * .75f - 75.f };
-	constexpr auto size = (SDL_FPoint){ 120.f, 150.f };
+	float diff = (window_size.x /2.f) / 2.f;
+	float yDiff = (window_size.y / 2.f);
+	const auto pos = (SDL_FPoint){ static_cast<float> (window_size.x) - diff - 60.f,
+								   static_cast<float> (window_size.y)-yDiff  };
+	constexpr auto size = (SDL_FPoint){ 128.f, 128.f };
 	constexpr auto color = (SDL_Color){ 255u, 125u, 0u, 255u };
 
 	components.push_back (new TransformComponent (pos, size));

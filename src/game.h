@@ -21,7 +21,12 @@ class GameApp final
 	std::vector<Entity *> entities = std::vector<Entity *> ();
 	float avg_fps = 0.0f;
 	SDL_FPoint mouse_pos = (SDL_FPoint){ 0 };
-	Entity *bag = nullptr;
+
+	SDL_Texture *Runes = nullptr;
+
+	Entity *leftRune = nullptr;
+	Entity *midRune = nullptr;
+	Entity *rightRune = nullptr;
 
 	GameApp ();
 	~GameApp ();
@@ -38,16 +43,23 @@ class Drawable
 	virtual void Draw (GameApp *app);
 };
 
-class TokenEntity : public Entity, public Drawable
+class LeftRuneEntity : public Entity, public Drawable
 {
   public:
-	TokenEntity (const GameApp *app);
+	LeftRuneEntity (const GameApp *app);
 };
 
-class BagEntity : public Entity, public Drawable
+class MidRuneEntity : public Entity, public Drawable
 {
-  public:
-	BagEntity (const GameApp *app);
+public:
+	MidRuneEntity (const GameApp *app);
 };
+
+class RightRuneEntity : public Entity, public Drawable
+{
+public:
+	RightRuneEntity (const GameApp *app);
+};
+
 
 #endif /* GAME_MODULE_H */

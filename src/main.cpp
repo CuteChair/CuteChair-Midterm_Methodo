@@ -2,9 +2,6 @@
 #include "component.h"
 
 #include <cstdlib>
-#include <memory>
-#include <numeric>
-#include <string>
 #include <vector>
 
 #include <SDL3/SDL.h>
@@ -28,6 +25,7 @@ main (int argc, char *argv[])
 							running = false;
 							break;
 						}
+
 					if (event.type == SDL_EVENT_MOUSE_MOTION)
 						{
 							for (const auto &ent : app->entities)
@@ -72,11 +70,12 @@ main (int argc, char *argv[])
 										}
 								}
 							const auto *bag_transform
-								= app->bag->GetComponentIfExists<TransformComponent> ();
+								= app->leftRune->GetComponentIfExists<TransformComponent> ();
 							auto *bag_point_acc
-								= app->bag->GetComponentIfExists<PointAccumulatorComponent> ();
+								= app->leftRune->GetComponentIfExists<PointAccumulatorComponent> ();
 							for (size_t i = 0; i < app->entities.size (); ++i)
 								{
+								/*
 									if (const auto *tok
 										= dynamic_cast<TokenEntity *> (app->entities[i]))
 										{
@@ -102,13 +101,13 @@ main (int argc, char *argv[])
 																		 + static_cast<Sint32>(i));
 													--i;
 												}
-										}
+										}*/
 								}
 							break;
 						}
 				}
 
-			SDL_GetMouseState (&app->mouse_pos.x, &app->mouse_pos.y);
+			//SDL_GetMouseState (&app->mouse_pos.x, &app->mouse_pos.y);
 
 			const uint64_t freq = SDL_GetPerformanceFrequency ();
 			const uint64_t current_time = SDL_GetPerformanceCounter ();
@@ -125,14 +124,14 @@ main (int argc, char *argv[])
 			SDL_SetRenderDrawColor (app->renderer, 12, 12, 44, 255);
 			SDL_RenderClear (app->renderer);
 
-			SDL_Point win_size = { 0 };
-			SDL_GetWindowSize (app->window, &win_size.x, &win_size.y);
+			//SDL_Point win_size = { 0 };
+			//SDL_GetWindowSize (app->window, &win_size.x, &win_size.y);
 
 			SDL_SetRenderDrawColor (app->renderer, 42, 42, 104, 255);
-			SDL_RenderLine (app->renderer, 0.f, 0.f, static_cast<float> (win_size.x),
-							static_cast<float> (win_size.y));
-			SDL_RenderLine (app->renderer, 0.f, static_cast<float> (win_size.y),
-							static_cast<float> (win_size.x), 0.f);
+			//SDL_RenderLine (app->renderer, 0.f, 0.f, static_cast<float> (win_size.x),
+							//static_cast<float> (win_size.y));
+			//SDL_RenderLine (app->renderer, 0.f, static_cast<float> (win_size.y),
+							//static_cast<float> (win_size.x), 0.f);
 
 			static float displayed;
 			static float count;
@@ -146,13 +145,13 @@ main (int argc, char *argv[])
 					count -= delta_time * 1000.f;
 				}
 			SDL_SetRenderDrawColor (app->renderer, 255, 255, 255, 255);
-			SDL_RenderDebugTextFormat (app->renderer, static_cast<float> (win_size.x) - 115, 5,
-									   "%.2f FPS", displayed);
+			//SDL_RenderDebugTextFormat (app->renderer, static_cast<float> (win_size.x) - 115, 5,
+									   //"%.2f FPS", displayed);
 			{
 				const auto *bag_point_acc
-					= app->bag->GetComponentIfExists<PointAccumulatorComponent> ();
-				SDL_RenderDebugTextFormat (app->renderer, static_cast<float> (win_size.x) - 115, 25,
-										   "Score: %d", bag_point_acc->total);
+					= app->leftRune->GetComponentIfExists<PointAccumulatorComponent> ();
+				//SDL_RenderDebugTextFormat (app->renderer, static_cast<float> (win_size.x) - 115, 25,
+										  // "Score: %d", bag_point_acc->total);
 			}
 			for (const auto &ent : app->entities)
 				{

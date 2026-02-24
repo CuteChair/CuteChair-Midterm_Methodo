@@ -21,6 +21,7 @@ ColorComponent::ColorComponent (const SDL_Color &_color) : color (_color)
 void
 ColorComponent::UpdateComponent (GameApp *app, Entity *entity)
 {
+	/*
 	if (const MouseInteractComponent *mouse_interact
 		= entity->GetComponentIfExists<MouseInteractComponent> ())
 		{
@@ -39,6 +40,7 @@ ColorComponent::UpdateComponent (GameApp *app, Entity *entity)
 					break;
 				}
 		}
+		*/
 }
 
 void
@@ -73,4 +75,5 @@ PointComponent::UpdateComponent (GameApp *app, Entity *entity)
 void
 PointAccumulatorComponent::UpdateComponent (GameApp *app, Entity *entity)
 {
+
 }
